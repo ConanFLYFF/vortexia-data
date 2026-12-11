@@ -28,11 +28,16 @@ jobs:
           FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
         run: python build_fixtures.py
 
+      - name: Recuperer les autres sports (rugby, basket, tennis, F1...)
+        continue-on-error: true
+        run: python build_sports.py
+
       - name: Publier le fichier
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add matchs.json
+          git add sports.json || true
           if git diff --cached --quiet; then
             echo "Rien de nouveau."
           else
